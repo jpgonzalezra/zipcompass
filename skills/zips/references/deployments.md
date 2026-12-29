@@ -14,3 +14,5 @@ Rendered from deployments.tsv by scripts/index.py, with the heights the ZIPs set
 | NU6.3 | 258 | Final | testnet | 4134000 |
 | NU7 | 259 | Final | mainnet | 3543405 |
 | NU7 | 259 | Final | testnet | 4465026 |
+| NU8 | 280 | Draft | mainnet | 3685000 |
+| NU8 | 280 | Draft | testnet | 4726000 |

@@ -17,4 +17,7 @@ ZIPs and revisions in by-area.md still Draft or Proposed although the upgrade th
 
 | ZIP | Revision | Status | Upgrade | Mainnet height |
 |---|---|---|---|---|
+| 317 | R3 | Draft | NU8 | 3685000 |
 | 318 |  | Draft | NU6.3 | 3428143 |
+| 280 |  | Draft | NU8 | 3685000 |
+| 233 |  | Draft | NU8 | 3685000 |

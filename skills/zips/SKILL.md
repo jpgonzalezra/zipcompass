@@ -25,9 +25,9 @@ chain has reached them is the node's to say.
 
 ## One status per revision
 
-ZIPs 207, 214, 316, 317 and 374 carry one status per revision. Their `Status` field lists
-each revision in brackets with its own status, as in "[Revision 0] Active, [Revision 1:
-NU6.3] Draft", and `references/index.md` copies it as written. A citation of one of these
+ZIPs 48, 207, 214, 316, 317 and 374 carry one status per revision. Their `Status` field
+lists each revision in brackets with its own status, as in "[Revision 0] Active, [Revision 1:
+NU6.3] Active", and `references/index.md` copies it as written. A citation of one of these
 ZIPs names the revision, and their rows in `references/by-area.md` carry it.
 
 ## Who decides what
@@ -43,11 +43,10 @@ ZIPs names the revision, and their rows in `references/by-area.md` carry it.
 
 When two sources disagree and both are right in their own terms, say both, with versions.
 Standing example: ZIP 316 Revision 2 defines `zu`, `tu`, `uvf` and `uvi`.
-`zcash_address 0.13.0` (2026-07-09, the last release before the 0.14.0 pre-releases)
-encodes Revision 0 only (`uview`). `zcash_address 0.14.0-pre.1` on librustzcash `main`
-encodes both, and `zcash_keys` picks Revision 0 when the key is representable there and
-Revision 2 otherwise (`zcash_keys/src/keys.rs`, `encode`). A caveat without a version number
-is wrong somewhere.
+`zcash_address 0.13.0` (2026-07-09) encodes Revision 0 only (`uview`).
+`zcash_address 0.14.0` (2026-10-21) and later encode both, and `zcash_keys` picks
+Revision 0 when it can represent the key and Revision 2 otherwise
+(`zcash_keys/src/keys.rs`, `encode`). A caveat without a version number is wrong somewhere.
 
 ## The protocol specification
 
