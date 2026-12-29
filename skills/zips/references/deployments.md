@@ -10,7 +10,7 @@ Rendered from deployments.tsv by scripts/index.py, with the heights the ZIPs set
 | NU6.1 | 255 | Final | testnet | 3536500 |
 | NU6.2 | 257 | Final | mainnet | 3364600 |
 | NU6.2 | 257 | Final | testnet | 4052000 |
-| NU6.3 | 258 | Draft | mainnet | 3428143 |
-| NU6.3 | 258 | Draft | testnet | 4134000 |
-| NU7 | 259 | Draft | mainnet | pending |
-| NU7 | 259 | Draft | testnet | 4465026 |
+| NU6.3 | 258 | Final | mainnet | 3428143 |
+| NU6.3 | 258 | Final | testnet | 4134000 |
+| NU7 | 259 | Final | mainnet | 3543405 |
+| NU7 | 259 | Final | testnet | 4465026 |
