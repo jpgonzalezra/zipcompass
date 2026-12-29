@@ -34,7 +34,7 @@ Rendered from spec-anchors.tsv by scripts/index.py, with the titles and lines of
 
 | Anchor | Title | Level | Line | Where | Caveat |
 |---|---|---|---|---|---|
-| fundingstreams, zip214fundingstreams, subsidies | Payment of Funding Streams\notbeforenusix{,\notnusixone{ and} Deferred Lockbox}\notbeforenusixone{, and Lockbox Disbursement}; ZIP 214 Funding Streams; Calculating Block Subsidy\notbeforecanopy{, Funding Streams,}\notbeforenusixone{ Lockbox Disbursement,} and Founders' Reward | subsection, subsubsection, subsection | 15463, 15638, 15172 | zebra-chain src/parameters/network/subsidy.rs, src/parameters/network/subsidy/constants/mainnet.rs; zebra-consensus src/block/subsidy.rs | the heading titles themselves are gated (`\notbeforenusix`, `\notbeforenusixone`); the NU7 rows of by-area.md apply |
+| fundingstreams, zip214fundingstreams, subsidies | Payment of Funding Streams\notbeforenusix{,\notnusixone{ and} Deferred Lockbox}\notbeforenusixone{, and Lockbox Disbursement}; ZIP 214 Funding Streams; Calculating Block Subsidy\notbeforecanopy{, Funding Streams,}\notbeforenusixone{ Lockbox Disbursement,} and Founders' Reward | subsection, subsubsection, subsection | 15463, 15638, 15172 | zebra-chain src/parameters/network/subsidy.rs, src/parameters/network/subsidy/constants/mainnet.rs, src/parameters/network/subsidy/check.rs | the heading titles themselves are gated (`\notbeforenusix`, `\notbeforenusixone`); the NU7 rows of by-area.md apply |
 
 ## Key components
 
@@ -52,7 +52,7 @@ Rendered from spec-anchors.tsv by scripts/index.py, with the titles and lines of
 
 | Anchor | Title | Level | Line | Where | Caveat |
 |---|---|---|---|---|---|
-| networks | Mainnet and Testnet | subsection | 4492 | nothing in the checkouts links it; the surface is zcash_protocol src/consensus.rs and zebra-chain src/parameters/network_upgrade.rs | activation block hashes up to NU6.2, no heights, no NU6.3 block at this commit; its one `\nusixthree` span is about zcashd; the ladder is deployments.md and the node outranks both |
+| networks | Mainnet and Testnet | subsection | 4492 | nothing in the checkouts links it; the surface is zcash_protocol src/consensus.rs and zebra-chain src/parameters/network_upgrade.rs | block hashes for genesis and for the NU6.3 and NU7 activations, no heights; its one `\nusixthree` span is about zcashd; the ladder is deployments.md and the node outranks both |
 
 ## Note commitment trees
 
