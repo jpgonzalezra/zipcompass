@@ -15,6 +15,7 @@ Transaction parsing and txids	2003		NU7	zcash_primitives::transaction	the versio
 Fees, input selection, dust	317	R0		zcash_primitives::transaction::fees::zip317; zcash_client_backend::fees::zip317	the fee mechanism before NU6.3; marginal fee 5000
 Fees, input selection, dust	317	R1	NU6.3	zcash_client_backend::fees	adds Ironwood-pool actions to logical_actions
 Fees, input selection, dust	317	R2		zcash_primitives::transaction::fees::zip317 (marginal_fee)	the ZIP 2009 change: marginal_fee goes from 5000 to 1000 and weight_ratio_cap from 4 to 10, from mainnet 3590000 and testnet 4465026; the height that counts is the one the transaction is expected to be mined at for a wallet, the next block's for a node
+Fees, input selection, dust	317	R3	NU8	zcash_primitives::transaction::fees::zip317	one logical action per 160 legacy or 800 post-quantum transparent input bytes, for every transaction version
 Fees, input selection, dust	2009			zcash_primitives::transaction::fees::zip317	wallets SHOULD adopt marginal_fee 1000 at mainnet 3590000; zip317::marginal_fee(params, target_height) returns 5000 before that height and 1000 from it, and the MARGINAL_FEE constant is deprecated
 Fees, input selection, dust	315			zcash_client_backend::data_api::wallet::input_selection (SpendPolicy, GreedyInputSelector)	"Information leakage for transfers between pools": wallets MUST NOT automatically combine funds across pools to satisfy a transfer. librustzcash main (3c76c2d822, 2026-10-09) leaves it to the caller: the default SpendPolicy permits every pool and the selector may combine them; restrict SpendPolicy to one pool, or use DustAction::AddDustToFee, to stay in one pool
 Pool migration	318		NU6.3	zcash_pool_migration; zcash_protocol::zip318	Orchard to Ironwood migration, not a payments ZIP
@@ -33,6 +34,7 @@ Network upgrades	256			zcash_protocol::consensus	consensus bug fixes between NU6
 Network upgrades	257		NU6.2	zcash_protocol::consensus	the NU6.2 deployment ZIP
 Network upgrades	258		NU6.3	zcash_protocol::consensus	the NU6.3 deployment ZIP
 Network upgrades	259		NU7	zcash_protocol::consensus	the NU7 deployment ZIP
+Network upgrades	280		NU8	zcash_protocol::consensus	the NU8 deployment ZIP
 Issuance, funding streams, NSM	207	R1	NU6	zcash_protocol; zebra-chain parameters/network/subsidy/ (constants/mainnet.rs)	the Canopy and NU6 streams
 Issuance, funding streams, NSM	207	R2	NU7	zebra-chain parameters/network/subsidy/ (constants/mainnet.rs)	the NU7 streams
 Issuance, funding streams, NSM	214	R1	NU6	zebra-chain parameters/network/subsidy/ (check.rs, constants/mainnet.rs)	the Canopy and NU6 rules
@@ -40,7 +42,7 @@ Issuance, funding streams, NSM	214	R2	NU6.1	zebra-chain parameters/network/subsi
 Issuance, funding streams, NSM	214	R3	NU7	zebra-chain parameters/network/subsidy/ (check.rs, constants/mainnet.rs)	the NU7 rules
 Issuance, funding streams, NSM	1015			zebra-chain parameters/network/subsidy/ (constants/mainnet.rs)	block subsidy allocation for non-direct development funding
 Issuance, funding streams, NSM	2001			zebra-chain parameters/network/subsidy/ (constants/mainnet.rs), NU6 lockbox	lockbox funding streams
-Issuance, funding streams, NSM	233			zcash_primitives::transaction; zebra-chain transaction.rs (zip233_amount)	NSM: removing funds from circulation; a v7 transaction field, not in v6
+Issuance, funding streams, NSM	233		NU8	zcash_primitives::transaction; zebra-chain transaction.rs (zip233_amount)	NSM: removing funds from circulation; a v7 transaction field, not in v6
 Issuance, funding streams, NSM	234			none: zebra at v8.0.1-190 (2026-12-22) does not implement it	NSM: issuance smoothing
 Issuance, funding streams, NSM	235		NU7	zebra-chain parameters/network/subsidy.rs (nsm_fee_contribution)	NSM: removing part of the transaction fees from circulation
 Issuance, funding streams, NSM	237		NU7	zebra-chain parameters/network/subsidy.rs (additional_block_subsidy)	NSM: halving-preserving issuance

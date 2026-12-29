@@ -30,6 +30,7 @@ Rendered from by-area.tsv by scripts/index.py, with the statuses of the index an
 | 317 | Proportional Transfer Fee Mechanism | R0 | Active |  | zcash_primitives::transaction::fees::zip317; zcash_client_backend::fees::zip317 | the fee mechanism before NU6.3; marginal fee 5000 |
 | 317 | Proportional Transfer Fee Mechanism | R1 | Active | NU6.3 activates on mainnet at 3428143 | zcash_client_backend::fees | adds Ironwood-pool actions to logical_actions |
 | 317 | Proportional Transfer Fee Mechanism | R2 | Proposed |  | zcash_primitives::transaction::fees::zip317 (marginal_fee) | the ZIP 2009 change: marginal_fee goes from 5000 to 1000 and weight_ratio_cap from 4 to 10, from mainnet 3590000 and testnet 4465026; the height that counts is the one the transaction is expected to be mined at for a wallet, the next block's for a node |
+| 317 | Proportional Transfer Fee Mechanism | R3 | Draft | Draft, and NU8 activates on mainnet at 3685000 | zcash_primitives::transaction::fees::zip317 | one logical action per 160 legacy or 800 post-quantum transparent input bytes, for every transaction version |
 | 2009 | Reduce Marginal Fee to 1000 Zatoshis and Raise the Weight Ratio Cap to 10 |  | Active |  | zcash_primitives::transaction::fees::zip317 | wallets SHOULD adopt marginal_fee 1000 at mainnet 3590000; zip317::marginal_fee(params, target_height) returns 5000 before that height and 1000 from it, and the MARGINAL_FEE constant is deprecated |
 | 315 | Best Practices for Wallet Implementations |  | Draft |  | zcash_client_backend::data_api::wallet::input_selection (SpendPolicy, GreedyInputSelector) | "Information leakage for transfers between pools": wallets MUST NOT automatically combine funds across pools to satisfy a transfer. librustzcash main (3c76c2d822, 2026-10-09) leaves it to the caller: the default SpendPolicy permits every pool and the selector may combine them; restrict SpendPolicy to one pool, or use DustAction::AddDustToFee, to stay in one pool |
 
@@ -68,6 +69,7 @@ Rendered from by-area.tsv by scripts/index.py, with the statuses of the index an
 | 257 | Deployment of the Orchard Temporary Vulnerability Mitigation and NU6.2 Network Upgrade |  | Final | NU6.2 activates on mainnet at 3364600 | zcash_protocol::consensus | the NU6.2 deployment ZIP |
 | 258 | Deployment of the NU6.3 Network Upgrade |  | Final | NU6.3 activates on mainnet at 3428143 | zcash_protocol::consensus | the NU6.3 deployment ZIP |
 | 259 | Deployment of the NU7 Network Upgrade |  | Final | NU7 activates on mainnet at 3543405 | zcash_protocol::consensus | the NU7 deployment ZIP |
+| 280 | Deployment of the NU8 Network Upgrade |  | Draft | Draft, and NU8 activates on mainnet at 3685000 | zcash_protocol::consensus | the NU8 deployment ZIP |
 
 ## Issuance, funding streams, NSM
 
@@ -80,7 +82,7 @@ Rendered from by-area.tsv by scripts/index.py, with the statuses of the index an
 | 214 | Consensus rules for a Zcash Development Fund | R3 | Final | NU7 activates on mainnet at 3543405 | zebra-chain parameters/network/subsidy/ (check.rs, constants/mainnet.rs) | the NU7 rules |
 | 1015 | Block Subsidy Allocation for Non-Direct Development Funding |  | Active |  | zebra-chain parameters/network/subsidy/ (constants/mainnet.rs) | block subsidy allocation for non-direct development funding |
 | 2001 | Lockbox Funding Streams |  | Final |  | zebra-chain parameters/network/subsidy/ (constants/mainnet.rs), NU6 lockbox | lockbox funding streams |
-| 233 | Network Sustainability Mechanism: Removing Funds From Circulation |  | Draft |  | zcash_primitives::transaction; zebra-chain transaction.rs (zip233_amount) | NSM: removing funds from circulation; a v7 transaction field, not in v6 |
+| 233 | Network Sustainability Mechanism: Removing Funds From Circulation |  | Draft | Draft, and NU8 activates on mainnet at 3685000 | zcash_primitives::transaction; zebra-chain transaction.rs (zip233_amount) | NSM: removing funds from circulation; a v7 transaction field, not in v6 |
 | 234 | Network Sustainability Mechanism: Issuance Smoothing |  | Draft |  | none: zebra at v8.0.1-190 (2026-12-22) does not implement it | NSM: issuance smoothing |
 | 235 | Remove 60% of Transaction Fees From Circulation |  | Final | NU7 activates on mainnet at 3543405 | zebra-chain parameters/network/subsidy.rs (nsm_fee_contribution) | NSM: removing part of the transaction fees from circulation |
 | 237 | Network Sustainability Mechanism: Halving-Preserving Issuance |  | Final | NU7 activates on mainnet at 3543405 | zebra-chain parameters/network/subsidy.rs (additional_block_subsidy) | NSM: halving-preserving issuance |
